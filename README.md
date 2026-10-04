@@ -18,6 +18,29 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Backend API configuration
+
+Set `API_HOST`, `API_BASE`, and `API_KEY` in the server's `.env` file. Browser requests
+to `/backend-api/*` are forwarded server-side to `API_HOST` + `API_BASE` + the requested route.
+The server adds the `x-api-key` header and forwards the signed-in user's
+`bookstore_token` as the `x-auth-token` header. The API key is never exposed to the
+browser. Do not prefix it with `NEXT_PUBLIC_` or commit `.env`.
+
+## Loading books and authors
+
+Use `useBooks({ page, limit, search, authorId })` and `useAuthors({ page, limit, search })`
+from `src/hooks` for list data. Results are cached in memory for 30 seconds by query
+and session. Use `fetchBookById` or `fetchBooksByAuthor` from `src/lib/books.ts` for
+book queries. `useBook` and `useAuthor` load detail records with the same cache.
+Render supplied arrays with the reusable `Bookshelf` and `Authorshelf` components.
+Author book lists use `/books/author/{authorId}` with the API's `page` and `limit`.
+The discovery pages at `/discover/books` and `/discover/authors` provide paginated
+catalog browsing with debounced backend search and seven results per page. Book search
+matches titles; author search matches first name, last name, or nationality. Search
+requests include the search term, page, and limit query parameters.
+The profile at `/profile` always uses the authenticated user's stored ID for
+`GET /users/{id}` and `PUT /users/{id}`; only `username` and `email` are editable.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
