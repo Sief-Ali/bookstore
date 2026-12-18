@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { ThemeToggle } from '@/components/layouts/ThemeToggle';
 
 export function Header() {
   const router = useRouter();
-  const { isAuthenticated, loading, logout } = useAuthStore();
+  const { isAuthenticated, isAdmin, loading, logout } = useAuthStore();
 
   function handleLogout() {
     logout();
@@ -36,12 +37,21 @@ export function Header() {
         </Link>
       </nav>
       <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+        <ThemeToggle />
         {!loading && isAuthenticated && (
           <Link
             href="/profile"
             className="rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
           >
             Profile
+          </Link>
+        )}
+        {!loading && isAdmin && (
+          <Link
+            href="/admin"
+            className="rounded-md px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          >
+            Admin
           </Link>
         )}
         {!loading && isAuthenticated && (
