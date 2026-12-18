@@ -67,21 +67,25 @@ pnpm install
 
 ### 3. Configure environment variables
 
-Create a `.env.local` file in the project root:
+Copy the example file to create your local environment configuration:
 
-```env
-API_HOST=your-backend-host
-API_BASE=/api
-API_KEY=your-backend-api-key
+```bash
+cp .env.example .env.local
 ```
+
+Then edit `.env.local` and set your actual backend host and API key.
 
 | Variable | Description |
 | --- | --- |
 | `API_HOST` | Hostname or URL of the backend API. |
 | `API_BASE` | Backend API base path. Defaults to `/api` when omitted. |
-| `API_KEY` | API key sent by the server-side proxy to the backend. |
+| `API_KEY` | API key sent by the server-side proxy to the backend. Keep it private. |
+| `JWT_EXPIRES_IN` | JWT lifetime setting for the backend; the frontend proxy does not use this value directly. |
+| `NODE_ENV` | Node.js runtime environment. Next.js manages this automatically for normal development and production commands. |
 
-Keep `API_KEY` private. Do not commit `.env.local`, and do not expose the key through a `NEXT_PUBLIC_` variable.
+Only `API_HOST`, `API_BASE`, and `API_KEY` are required by this frontend's backend proxy. The other two settings are included as backend configuration references and can be omitted from the frontend's `.env.local` unless your setup needs them.
+
+Never commit `.env.local` or put the API key in a `NEXT_PUBLIC_*` variable.
 
 ### 4. Start the development server
 
